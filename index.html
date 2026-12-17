@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FIREFIT by RC</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<style>
+:root{--bg:#09090B;--s1:#111114;--s2:#1B1B20;--ln:rgba(255,255,255,.07);--tx:#F5F5F7;--mut:#8E8E98;--red:#FF3B30;--ok:#34D399}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:radial-gradient(120% 45% at 50% -8%,rgba(255,59,48,.2),transparent 60%) no-repeat,var(--bg)}
+body{margin:0 auto;max-width:480px;min-height:100vh;color:var(--tx);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;letter-spacing:-.01em;padding:calc(22px + env(safe-area-inset-top,0px)) 18px calc(130px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;border:0;cursor:pointer;color:var(--tx);transition:transform .12s}
+button:active{transform:scale(.96)}
+.in{animation:up .4s cubic-bezier(.2,.8,.2,1)}@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:700}
+h1{font-size:30px;font-weight:800;letter-spacing:-.03em;margin:4px 0 0}
+.mut{color:var(--mut);font-size:13px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
+.flame{display:flex;align-items:center;gap:6px;background:var(--s1);border:1px solid var(--ln);padding:9px 13px;border-radius:99px;font-weight:700;font-size:14px}
+.flame svg{color:var(--red)}
+.card{background:linear-gradient(180deg,#161619,#101012);border:1px solid var(--ln);border-radius:24px;padding:18px;margin-bottom:12px;box-shadow:0 1px 0 rgba(255,255,255,.04) inset,0 14px 30px -20px #000}
+.hero{position:relative;overflow:hidden;border:0;padding:22px;background:radial-gradient(90% 120% at 100% 0%,rgba(255,255,255,.24),transparent 55%),linear-gradient(145deg,var(--g1),var(--g2));box-shadow:0 24px 44px -24px var(--g1)}
+.hero h2{font-size:28px;font-weight:800;letter-spacing:-.03em;margin:6px 0 2px;color:#fff}
+.hero .sub{color:rgba(255,255,255,.78);font-size:14px}
+.hr{display:flex;justify-content:space-between;align-items:flex-start}
+.hg{position:relative;width:64px;height:64px}
+.hg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.chips{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+.chips span{background:rgba(255,255,255,.16);backdrop-filter:blur(8px);padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700;color:#fff}
+.cta{width:100%;padding:16px;border-radius:16px;background:#fff;color:#0B0B0D;font-weight:800;font-size:16px;display:flex;justify-content:center;align-items:center;gap:8px}
+.cta.red{background:linear-gradient(180deg,#FF4D43,#D81E14);color:#fff;box-shadow:0 12px 26px -12px var(--red)}
+.cta.ghost{background:var(--s2);color:var(--tx)}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.d{text-align:center;padding:10px 0 8px;border-radius:14px;background:var(--s2);font-size:11px;color:var(--mut);font-weight:700}
+.d b{display:block;font-size:16px;color:var(--tx);margin-top:4px}
+.d::after{content:"";display:block;width:5px;height:5px;border-radius:50%;margin:5px auto 0}
+.d.ok::after{background:var(--ok)}
+.d.t{background:linear-gradient(180deg,#FF4D43,#C4161C);color:#fff}.d.t.ok::after{background:#fff}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{padding:14px;margin:0}.stat b{display:block;font-size:24px;font-weight:800;margin-top:6px;letter-spacing:-.03em}
+.xr{display:flex;align-items:center;gap:14px}
+.xr h3{margin:0;font-size:16px;font-weight:700}
+.ix{width:44px;height:44px;border-radius:14px;background:var(--s2);display:flex;align-items:center;justify-content:center;color:var(--red);flex:none}
+.sets{display:flex;gap:8px;margin-top:14px}
+.set{flex:1;height:50px;border-radius:14px;background:var(--s2);border:1px solid var(--ln);font-weight:700;font-size:15px;color:var(--mut);display:flex;align-items:center;justify-content:center}
+.set.on{background:linear-gradient(180deg,#FF4D43,#C4161C);border:0;color:#fff;box-shadow:0 8px 20px -10px var(--red)}
+.stp{display:flex;align-items:center;justify-content:space-between;margin-top:12px;background:var(--s2);border-radius:14px;padding:6px}
+.stp button{width:40px;height:40px;border-radius:11px;background:#25252B;font-size:20px}
+.stp b{font-size:15px}
+.pb{height:6px;border-radius:9px;background:var(--s2);overflow:hidden}
+.pb i{display:block;height:100%;background:linear-gradient(90deg,#FF6A5F,#FF3B30);border-radius:9px;transition:width .4s}
+.seg{display:flex;gap:8px;overflow-x:auto;margin:0 0 14px;scrollbar-width:none}
+.pill{white-space:nowrap;padding:10px 16px;border-radius:99px;background:var(--s1);border:1px solid var(--ln);font-weight:700;font-size:13px;color:var(--mut)}
+.pill.on{background:#fff;color:#0B0B0D;border-color:#fff}
+.bars{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:14px}
+.bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--mut);gap:8px;font-weight:600}
+.bars span{width:100%;border-radius:9px;background:var(--s2);min-height:6px}
+.bars .hi span{background:linear-gradient(180deg,#FF5A4F,#C4161C);box-shadow:0 8px 18px -8px var(--red)}
+.rec{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px solid var(--ln)}
+.rec b{font-weight:700}
+.cam{position:relative;border-radius:28px;overflow:hidden;background:#000;aspect-ratio:3/4;border:1px solid var(--ln)}
+.cam video,.cam canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:30px;text-align:center;color:var(--mut);font-size:14px;background:radial-gradient(circle at 50% 40%,#1c1c21,#09090B)}
+.hud{position:absolute;left:14px;top:14px;z-index:2;background:rgba(0,0,0,.55);backdrop-filter:blur(12px);border-radius:18px;padding:8px 16px}
+.hud small{display:block;font-size:10px;letter-spacing:.14em;color:var(--mut);font-weight:700}
+.hud span{font-size:38px;font-weight:800;line-height:1}
+.fb{position:absolute;left:0;right:0;bottom:14px;z-index:2;text-align:center}
+.fb span{background:rgba(0,0,0,.6);backdrop-filter:blur(12px);padding:9px 16px;border-radius:99px;font-weight:700;font-size:14px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));width:min(444px,calc(100% - 28px));display:flex;padding:7px;border-radius:26px;background:rgba(26,26,30,.7);backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid var(--ln);box-shadow:0 20px 40px -12px #000;z-index:9}
+nav button{flex:1;background:none;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 0;border-radius:19px;font-size:11px;font-weight:700}
+nav button.on{color:#fff;background:rgba(255,59,48,.16)}nav button.on svg{color:var(--red)}
+#rest{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(96px + env(safe-area-inset-bottom,0px));width:min(444px,calc(100% - 28px));display:none;align-items:center;gap:14px;padding:12px 14px;border-radius:22px;background:linear-gradient(145deg,#FF4D43,#B3121A);box-shadow:0 18px 40px -12px var(--red);z-index:10;color:#fff}
+#rest .rg{position:relative;width:54px;height:54px}
+#rest .rg b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px}
+#rest .t{flex:1;font-weight:700}
+#rest button{background:rgba(0,0,0,.28);padding:10px 14px;border-radius:12px;color:#fff;font-weight:700;font-size:13px}
+</style>
+</head>
+<body>
+<div id="v"></div>
+<div id="rest"><div class="rg"><svg width="54" height="54" viewBox="0 0 54 54"><circle cx="27" cy="27" r="23" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="5"/><circle id="rr" cx="27" cy="27" r="23" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-dasharray="144.5" transform="rotate(-90 27 27)"/></svg><b id="rt">60</b></div><div class="t">Rest</div><button data-a="plus">+15s</button><button data-a="skip">Skip</button></div>
+<nav></nav>
+<script>
+const I={home:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',lift:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="12" r="3"/>',chart:'<path d="M4 20V11M10 20V4M16 20v-6M3 20h18"/>',flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',check:'<path d="M5 12l5 5L20 7"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+const ic=(n,s=22)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const D=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],ORD=[1,2,3,4,5,6,0];
+// ===== WEEKLY PLAN (edit here) : [name, sets, reps, weightKg] =====
+const A=[['Barbell Bench Press',4,10,60],['Incline Dumbbell Press',3,12,20],['Chest Fly',3,12,12],['Triceps Pushdown',4,12,25],['Skull Crushers',3,10,20]];
+const B=[['Lat Pulldown',4,10,45],['Bent-Over Row',4,10,40],['Seated Cable Row',3,12,35],['Bicep Curls',4,12,12],['Hammer Curls',3,12,10]];
+const C=[['Shoulder Press',4,10,30],['Lateral Raises',3,15,8],['Squats',4,10,60],['Leg Press',4,12,100],['Romanian Deadlift',3,10,40],['Calf Raises',4,15,30]];
+const X={n:'Chest + Triceps',sub:'Chest · Triceps',g:['#FF3B30','#8E0F14'],ex:A},Y={n:'Back + Biceps',sub:'Back · Biceps',g:['#FF6A2B','#9A2508'],ex:B},Z={n:'Shoulders + Legs',sub:'Shoulders · Legs',g:['#E11D74','#6E0F38'],ex:C};
+const P={1:X,2:Y,3:Z,4:X,5:Y,6:Z,0:{n:'Rest Day',sub:'Active recovery',g:['#3B3B45','#17171B'],ex:[['Easy Walk (minutes)',1,30,0],['Hip Stretch',2,10,0],['Cat-Cow',2,10,0]]}};
+// ==================================================================
+const plan=d=>({...P[d],ex:P[d].ex.map(([n,s,r,w])=>({n,s,r,w}))});
+const CX=[{n:'Squats',a:[23,25,27],lo:100,hi:160},{n:'Push-ups',a:[11,13,15],lo:90,hi:155},{n:'Bicep Curls',a:[11,13,15],lo:55,hi:150}];
+const LINES=[[11,13],[13,15],[12,14],[14,16],[11,12],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28]];
+const $=s=>document.querySelector(s);
+let tab='home',sel=new Date().getDay(),S=null,rest=0,rtot=60,restT=null,tick=null,H=[],W={};
+let cx=0,stream=null,pose=null,reps=0,down=false,fb='Ready',lastT=-1;
+try{H=JSON.parse(localStorage.getItem('fa_h')||'[]');W=JSON.parse(localStorage.getItem('fa_w')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('fa_h',JSON.stringify(H));localStorage.setItem('fa_w',JSON.stringify(W))}catch(e){}};
+const wkStart=()=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d};
+const wkH=()=>H.filter(h=>new Date(h.t)>=wkStart());
+const dk=t=>new Date(t).toLocaleDateString('en-CA');
+const streak=()=>{const s=new Set(H.map(h=>dk(h.t)));let d=new Date(),n=0;if(!s.has(dk(d)))d.setDate(d.getDate()-1);while(s.has(dk(d))){n++;d.setDate(d.getDate()-1)}return n};
+const fmt=x=>String(Math.floor(x/60)).padStart(2,'0')+':'+String(x%60).padStart(2,'0');
+const sum=k=>H.reduce((a,h)=>a+h[k],0);
+const wl=w=>w?w+' kg':'Bodyweight';
+const greet=()=>{const h=new Date().getHours();return h<12?'Good morning':h<17?'Good afternoon':'Good evening'};
+const ring=(p,s=64)=>{const r=s/2-6,C=2*Math.PI*r,m=s/2;return `<svg width="${s}" height="${s}" viewBox="0 0 ${s} ${s}"><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="6"/><circle cx="${m}" cy="${m}" r="${r}" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" transform="rotate(-90 ${m} ${m})"/></svg>`};
+const hero=(p,body)=>`<div class="card hero" style="--g1:${p.g[0]};--g2:${p.g[1]}">${body}</div>`;
+
+function home(){
+  const t=new Date().getDay(),p=plan(t),dn=wkH().map(h=>new Date(h.t).getDay()),g=Math.min(dn.length,6),ts=p.ex.reduce((a,e)=>a+e.s,0),ws=wkStart();
+  return `<div class="top"><div><div class="eyebrow">${new Date().toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'})}</div><h1>${greet()}</h1></div><div class="flame">${ic('flame',18)}${streak()}</div></div>`+
+  hero(p,`<div class="hr"><div><div class="eyebrow" style="color:rgba(255,255,255,.75)">Today</div><h2>${p.n}</h2><div class="sub">${p.sub}</div></div><div class="hg">${ring(g/6)}<b>${g}/6</b></div></div>
+  <div class="chips"><span>${p.ex.length} exercises</span><span>${ts} sets</span><span>~${Math.round(ts*2.5+5)} min</span></div>
+  <button class="cta" data-a="start" data-i="${t}">${S?'Continue workout':'Start workout'}${ic('arrow',20)}</button>`)+
+  `<div class="card"><div class="eyebrow" style="margin-bottom:12px">This week</div><div class="wk">${[0,1,2,3,4,5,6].map(k=>{const d=new Date(ws);d.setDate(d.getDate()+k);const w=d.getDay();return `<div class="d ${w===t?'t':''} ${dn.includes(w)?'ok':''}">${'MTWTFSS'[k]}<b>${d.getDate()}</b></div>`}).join('')}</div></div>
+  <div class="stats"><div class="card stat"><span class="eyebrow">Workouts</span><b>${H.length}</b></div><div class="card stat"><span class="eyebrow">Hours</span><b>${(sum('m')/60).toFixed(1)}</b></div><div class="card stat"><span class="eyebrow">Kcal</span><b>${sum('k').toLocaleString()}</b></div></div>`;
+}
+function workout(){
+  if(!S){const p=plan(sel),ts=p.ex.reduce((a,e)=>a+e.s,0);
+    return `<div class="top"><div><div class="eyebrow">Training split</div><h1>Workouts</h1></div></div>
+    <div class="seg">${ORD.map(d=>`<button class="pill ${d===sel?'on':''}" data-a="day" data-i="${d}">${D[d].slice(0,3)}</button>`).join('')}</div>`+
+    hero(p,`<div class="eyebrow" style="color:rgba(255,255,255,.75)">${D[sel]}</div><h2>${p.n}</h2><div class="sub">${p.ex.length} exercises · ${ts} sets</div>`)+
+    p.ex.map((e,i)=>`<div class="card"><div class="xr"><div class="ix">${ic('lift')}</div><div><h3>${e.n}</h3><div class="mut">${e.s} × ${e.r} · ${wl(W[e.n]??e.w)}</div></div></div></div>`).join('')+
+    `<button class="cta red" data-a="start" data-i="${sel}">Start ${p.n}${ic('arrow',20)}</button>`}
+  const tot=S.ex.reduce((a,e)=>a+e.s,0),dn=S.ex.reduce((a,e)=>a+e.d,0);
+  return `<div class="top"><div><div class="eyebrow">Active session</div><h1>${plan(S.day).n}</h1></div><div class="flame">${ic('clock',18)}<span id="el">${fmt(Math.floor((Date.now()-S.t)/1000))}</span></div></div>
+  <div class="card"><div class="mut" style="display:flex;justify-content:space-between;margin-bottom:10px"><span>${dn} of ${tot} sets</span><span>${Math.round(dn/tot*100)}%</span></div><div class="pb"><i style="width:${dn/tot*100}%"></i></div></div>`+
+  S.ex.map((e,i)=>`<div class="card"><div class="xr"><div class="ix">${ic('lift')}</div><div><h3>${e.n}</h3><div class="mut">${e.s} sets · ${e.r} reps</div></div></div>
+  <div class="sets">${Array.from({length:e.s},(_,k)=>`<button class="set ${k<e.d?'on':''}" data-a="set" data-i="${i}">${k<e.d?ic('check',20):k+1}</button>`).join('')}</div>
+  <div class="stp"><button data-a="w" data-i="${i}" data-d="-2.5">−</button><b>${wl(e.w)}</b><button data-a="w" data-i="${i}" data-d="2.5">+</button></div></div>`).join('')+
+  `<button class="cta red" data-a="finish">Finish workout</button><div style="height:10px"></div><button class="cta ghost" data-a="cancel">Discard</button>`;
+}
+function progress(){
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dk(d);days.push({l:d.toLocaleDateString('en',{weekday:'short'}).slice(0,1),v:H.filter(h=>dk(h.t)===k).reduce((a,h)=>a+h.v,0)})}
+  const mx=Math.max(1,...days.map(d=>d.v));
+  return `<div class="top"><div><div class="eyebrow">Last 7 days</div><h1>Progress</h1></div><div class="flame">${ic('flame',18)}${streak()}</div></div>
+  <div class="card"><div class="eyebrow">Weight lifted</div><div class="bars">${days.map(d=>`<div class="${d.v?'hi':''}"><span style="height:${Math.max(4,Math.round(d.v/mx*100))}%"></span>${d.l}</div>`).join('')}</div></div>
+  <div class="stats"><div class="card stat"><span class="eyebrow">Workouts</span><b>${H.length}</b></div><div class="card stat"><span class="eyebrow">Minutes</span><b>${sum('m')}</b></div><div class="card stat"><span class="eyebrow">Volume kg</span><b>${sum('v').toLocaleString()}</b></div></div>
+  <div class="card"><div class="eyebrow" style="margin-bottom:6px">Recent sessions</div>${H.length?H.slice(-4).reverse().map(h=>`<div class="rec"><div><b>${h.n||'Workout'}</b><div class="mut">${new Date(h.t).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})} · ${h.m} min</div></div><b>${h.v.toLocaleString()} kg</b></div>`).join(''):'<div class="mut" style="padding:12px 0">No sessions yet. Finish your first workout.</div>'}</div>`;
+}
+function coach(){
+  return `<div class="top"><div><div class="eyebrow">On-device AI</div><h1>AI Coach</h1></div></div>
+  <div class="seg">${CX.map((x,i)=>`<button class="pill ${i===cx?'on':''}" data-a="cex" data-i="${i}">${x.n}</button>`).join('')}</div>
+  <div class="cam"><video id="vid" playsinline muted></video><canvas id="cv"></canvas>${stream?'':`<div class="ph">${ic('scan',44)}<div>Keep your phone about 2 m away so your full body is visible.</div></div>`}<div class="hud"><small>REPS</small><span id="reps">${reps}</span></div><div class="fb"><span id="fb">${fb}</span></div></div>
+  <div style="height:14px"></div><button class="cta red" data-a="cam">${stream?'Stop camera':'Start camera'}</button>
+  <p class="mut" style="text-align:center">Video never leaves your phone. Works offline after the first load.</p>`;
+}
+function render(){
+  const v=$('#v');v.className='';void v.offsetWidth;v.className='in';
+  v.innerHTML={home,workout,coach,progress}[tab]();
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));
+}
+const upd=()=>{$('#rt').textContent=Math.max(rest,0);$('#rr').style.strokeDashoffset=144.5*(1-Math.max(rest,0)/rtot)};
+function startRest(n=60){rest=n;rtot=n;clearInterval(restT);$('#rest').style.display='flex';upd();
+  restT=setInterval(()=>{rest--;upd();if(rest<=0){stopRest();try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}}},1000)}
+function stopRest(){clearInterval(restT);$('#rest').style.display='none'}
+function begin(d){if(!S){S={day:d,t:Date.now(),ex:plan(d).ex.map(e=>({...e,w:W[e.n]??e.w,d:0}))};clearInterval(tick);
+  tick=setInterval(()=>{const el=$('#el');if(el&&S)el.textContent=fmt(Math.floor((Date.now()-S.t)/1000))},1000)}tab='workout';render()}
+function end(){clearInterval(tick);stopRest();S=null}
+
+// ---- AI camera rep counter (MediaPipe Pose) ----
+const ang=(a,b,c)=>{const r=Math.atan2(c.y-b.y,c.x-b.x)-Math.atan2(a.y-b.y,a.x-b.x);let d=Math.abs(r*180/Math.PI);return d>180?360-d:d};
+async function startCam(){
+  try{
+    fb='Loading AI model...';render();
+    const V='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';
+    if(!pose){const m=await import(V+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(V+'/wasm');
+      pose=await m.PoseLandmarker.createFromOptions(fs,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task',delegate:'GPU'},runningMode:'VIDEO',numPoses:1})}
+    stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});
+    reps=0;down=false;fb='Get in frame';render();
+    const v=$('#vid');v.srcObject=stream;await v.play();loop()
+  }catch(e){stream=null;fb='Camera or model failed. Check permission and internet (first time only).';render()}
+}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}fb='Ready'}
+function loop(){
+  const v=$('#vid'),cv=$('#cv');if(!stream||!v||!cv)return;
+  if(v.currentTime!==lastT&&v.videoWidth){lastT=v.currentTime;
+    const L=pose.detectForVideo(v,performance.now()).landmarks[0],c=cv.getContext('2d');cv.width=v.videoWidth;cv.height=v.videoHeight;
+    if(L){const x=CX[cx];let a=x.a;const R=a.map(i=>i+1),vis=s=>s.reduce((t,i)=>t+(L[i].visibility||0),0);if(vis(R)>vis(a))a=R;
+      c.strokeStyle='#FF3B30';c.lineWidth=4;c.lineCap='round';LINES.forEach(([i,j])=>{c.beginPath();c.moveTo(L[i].x*cv.width,L[i].y*cv.height);c.lineTo(L[j].x*cv.width,L[j].y*cv.height);c.stroke()});
+      c.fillStyle='#fff';L.slice(11,29).forEach(p=>{c.beginPath();c.arc(p.x*cv.width,p.y*cv.height,5,0,7);c.fill()});
+      const g=ang(L[a[0]],L[a[1]],L[a[2]]);
+      if(g<x.lo)down=true;
+      else if(g>x.hi){if(down){reps++;fb='Good rep!'}down=false}
+      else if(!down&&g<x.hi-15)fb='Go a bit lower';
+      $('#reps').textContent=reps;$('#fb').textContent=fb}
+    else $('#fb').textContent='Get in frame'}
+  requestAnimationFrame(loop)
+}
+
+$('nav').innerHTML=[['home','Home','home'],['workout','Train','lift'],['coach','AI Coach','scan'],['progress','Progress','chart']].map(([t,l,i])=>`<button data-t="${t}">${ic(i)}${l}</button>`).join('');
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('[data-t]');if(t){if(t.dataset.t!=='coach')stopCam();tab=t.dataset.t;render();return}
+  const b=ev.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+  if(a==='start')begin(i);
+  else if(a==='day'){sel=i;render()}
+  else if(a==='skip')stopRest();
+  else if(a==='plus'){rest+=15;rtot=Math.max(rtot,rest);upd()}
+  else if(a==='set'){const e=S.ex[i];if(e.d<e.s){e.d++;startRest();try{navigator.vibrate&&navigator.vibrate(12)}catch(x){}}else e.d=e.s-1;render()}
+  else if(a==='w'){const e=S.ex[i];e.w=Math.max(0,e.w+ +b.dataset.d);W[e.n]=e.w;save();render()}
+  else if(a==='cancel'){end();tab='home';render()}
+  else if(a==='cex'){stopCam();cx=i;reps=0;render()}
+  else if(a==='cam'){if(stream){stopCam();render()}else startCam()}
+  else if(a==='finish'){
+    const sets=S.ex.reduce((x,e)=>x+e.d,0),vol=Math.round(S.ex.reduce((x,e)=>x+e.d*e.r*e.w,0)),m=Math.max(1,Math.round((Date.now()-S.t)/60000)),n=plan(S.day).n;
+    if(sets>0){H.push({t:Date.now(),m,s:sets,v:vol,k:m*7,n});save()}
+    end();tab='progress';render()}
+});
+render();
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
